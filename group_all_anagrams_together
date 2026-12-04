@@ -1,0 +1,63 @@
+'''
+Given an array of strings strs, group all anagrams together. You may return the groups in any order.
+
+Input = ["eat", "tea", "tan", "ate", "nat", "bat"]
+
+Output = [
+    ["eat", "tea", "ate"],
+    ["tan", "nat"],
+    ["bat"]
+]
+'''
+
+
+from collections import defaultdict
+
+class Anagram():
+    def __init__(self, in_list):
+        self.in_list = in_list
+        # print("abba", self.in_list)
+        
+        # for each word in the list. Convert it to a dict and store it
+        word_dict_dict = defaultdict(list)
+        word_uniq_hash = defaultdict(int)
+        for word in self.in_list:
+            x = self.make_hash(word)
+            word_uniq_hash[word] = x
+            word_dict_dict[x].append(word)
+            
+        print(word_dict_dict)
+            
+
+
+        
+        '''
+        while len(word_list):
+            anagran_list = []
+            word = word_list.pop()
+            anagran_list.append(word)
+            for next_word in word_list.copy():
+            # for next_word in word_list:
+                if word_dict[word] == word_dict[next_word]:
+                    anagran_list.append(next_word)
+                    word_list.remove(next_word)
+            print("anagran_list", anagran_list)
+        '''    
+                    
+                    
+        
+        
+    def make_hash(self, word):
+        # Convert a word to a dict
+        word_dict = defaultdict(int)
+        for i in list(word):
+            word_dict[i] += 1
+        # Now make a uniq hash
+        uniq_hash = ''
+        for key, value in sorted(word_dict.items()):
+            uniq_hash += f"{key}_{value}__"
+        return uniq_hash
+
+
+X = Anagram(["eat", "tea", "tan", "ate", "nat", "bat"])
+# X = Anagram(["eat", "tea", "ate"])
