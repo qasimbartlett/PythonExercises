@@ -1,0 +1,77 @@
+'''
+Given an integer array nums, return an array answer such that answer[i] is the product of 
+all elements in nums except nums[i].
+
+Constraints:
+- No division allowed.
+- Numbers can be positive, negative, or zero.
+- Time complexity: O(n).
+- Auxiliary space complexity: O(1), excluding the output array.
+
+nums = [1, 2, 3, 4]
+Output: [24, 12, 8, 6]
+
+left = [1, 1, 2, 6]
+'''
+
+
+class ProductOfAll(object):
+    def __init__(self):
+        print("Abba")
+        
+    def old_product_of_all_except_self(self, nums):
+        print("Dabba")
+        all_product = 1
+        for num in nums:
+            all_product *= num
+        return_array = []
+        for num in nums:
+            return_array.append(all_product/num)
+        
+        return return_array
+
+    def get_value(self, nums, index):
+        return nums[index] if 0 <= index < len(nums) else 1
+    
+    def product_of_all_except_self(self, nums):
+        # move left to right
+        product = 1
+        left_product = [1] * len(nums)
+        right_product = [1]* len(nums)
+        return_list = [1]* len(nums)
+        
+        for index in range(0, len(nums)):
+            left_product[index] = self.get_value(left_product, index-1) * self.get_value(nums, index)
+        left_product1 = [1] + left_product
+        left_product = left_product1[0:len(nums)]
+        
+        right_product = 1
+        return_list = left_product
+        for index in range(len(nums)-1, -1, -1):
+            return_list[index] = self.get_value(return_list, index) * right_product
+            right_product *= self.get_value(nums, index) 
+
+        
+
+        for index in range(len(nums)-1, -1, -1):
+            right_product[index] = self.get_value(right_product, index+1) * self.get_value(nums, index)
+        right_product = right_product + [1]
+        right_product = right_product[1:]
+        
+        for i in range(len(nums)):
+            return_list[i] = left_product[i] * right_product[i]
+            
+        print("nums.        =", nums)    
+        print("left_product =", left_product)    
+        print("right_product=", right_product)
+        print("")
+        print("return_list. =", return_list)
+        
+            
+            
+            
+    
+        
+X = ProductOfAll()
+print(X.product_of_all_except_self([1, 2, 3, 4]))
+        
