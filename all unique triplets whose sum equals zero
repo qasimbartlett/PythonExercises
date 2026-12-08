@@ -1,0 +1,63 @@
+'''
+Given an integer array nums, find all unique triplets whose sum equals zero.
+
+
+nums = [-1, 0, 1, 2, -1, -4]
+Output = [
+    [-1, -1, 2],
+    [-1, 0, 1]
+]
+
+Constraints:
+- Input is not necessarily sorted.
+- Numbers can be positive, negative, or zero.
+- Each triplet must use three distinct indices.
+- No duplicate triplets in the output.
+- Elements need not be contiguous.
+Target time complexity: O(n²).
+
+'''
+
+from copy import copy, deepcopy
+from collections import defaultdict
+
+class Triplets(object):
+    def __init__(self):
+        print("abba")
+        
+    def return_triplets(self, nums1):
+        print("nums1=", nums1)
+        triplets = set()
+        
+        
+        for i in range(len(nums1)):
+            num1 = nums1[i]
+            num1_index = i
+            
+            nums2 = deepcopy(nums1)
+            nums2.pop(i)
+            #print()
+            #print("nums1=", nums1)
+            #print("nums2=", nums2)
+
+            counter_dict = defaultdict(int)
+            for j in nums2:
+                counter_dict[j] += 1
+                
+            for num2 in nums2:
+                counter_dict[num2] -= 1
+                num3 = 0 - (num1 + num2)
+                # print(num1, num2, num3)
+                if counter_dict[num3]:
+                    triplets.add(tuple(sorted([num1, num2, num3])))
+                    # print(i, triplets)
+                    # print(num1, num2, num3)
+        print(triplets)
+                   
+nums = [-1, 0, 1, 2, -1, -4]
+X = Triplets()
+X.return_triplets(nums)
+                
+                
+                
+                
