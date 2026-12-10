@@ -1,0 +1,46 @@
+'''
+Given an array of daily temperatures, return an array indicating how many days 
+you must wait until a warmer temperature occurs.
+
+If no warmer day exists, return 0 for that day.
+temperatures = [73, 74, 75, 71, 69, 72, 76, 73]
+Output = [1, 1, 4, 2, 1, 1, 0, 0]
+
+Constraints:
+- Temperatures need not be unique.
+- Equal temperatures do not count as warmer.
+- Return the waiting period, not the temperature difference.
+
+'''
+
+class NextWarmerDay(object):
+    
+    def __init__(self):
+        print("abba")
+    
+    def next_warm_day_list(self, temps):
+        print("Dabba temps=", temps)
+        
+        temp_stack = []
+        num_days_for_warmer_day_list = [0] * len(temps)
+        for index, temp in enumerate(temps):
+            # temp_tuple is temperature, index
+            temp_tuples_to_be_removed = []
+            for temp_tuple in temp_stack:
+                if temp > temp_tuple[0]:
+                    temp_tuples_to_be_removed.append(temp_tuple)
+
+            while temp_tuples_to_be_removed:
+                temp_tuple = temp_tuples_to_be_removed.pop()
+                # for temp_tuple in temp_tuples_to_be_removed:
+                print(temp_tuple, "temp_stack=", temp_stack)
+                temp_stack.remove(temp_tuple)
+                num_days_for_warmer_day_list[temp_tuple[1]] = index - temp_tuple[1]
+                    
+            temp_stack.append((temp, index))
+        print(num_days_for_warmer_day_list)
+                    
+                    
+X = NextWarmerDay() 
+# X.next_warm_day_list([73, 74, 75, 71, 69, 72, 76, 73])
+X.next_warm_day_list([73, 74, 75, 71, 69, 72, 76, 73])
