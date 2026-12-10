@@ -1,0 +1,78 @@
+'''
+Next problem: Top K Frequent Elements
+Difficulty: Medium
+
+Given an integer array nums and an integer k, return the k most frequently occurring element
+nums = [1, 1, 1, 2, 2, 3]
+k = 2
+Output = [1, 2]
+
+Constraints:
+- Numbers can be positive, negative, or zero.
+- k cannot exceed the number of unique elements.
+- The answer is guaranteed to be unique.
+- Output can be in any order.
+Target time complexity: O(n).
+Target space complexity: O(n).
+
+'''
+
+from collections import defaultdict
+
+
+class MostFreq(object):
+    def __init__(self):
+        print("Abba")
+        
+    def top_k(self, nums, k):
+        print("Dabba nums=", nums, " k=", k)
+        nums_count = defaultdict(int)
+        for num in nums:
+            nums_count[num] += 1
+        
+        '''
+            Save in a bucket list
+        '''
+        
+        k_max = []
+        num_counts = defaultdict(int)
+        max_val = max(nums)
+        print(max)
+
+        for i in range(max_val, -1, -1):
+            num_counts[i] = 0
+            
+        print(num_counts)
+        for num in nums:
+            num_counts[num] += 1
+        print(num_counts)
+
+        # Now make a dict of nums_counts to nums
+        num_counts_to_nums = defaultdict(list)
+        
+        for num, freq in num_counts.items():
+            num_counts_to_nums[freq].append(num)
+        
+        # Given a nums of lentgh x;  the max freq will ne X
+        count = 0
+        for i in range(len(nums), -1, -1):
+            if num_counts_to_nums[i]:
+                print(num_counts_to_nums[i])
+                count += 1
+                if count >= k:
+                    break
+            
+
+        '''
+        sorted_dict = dict(sorted(nums_count.items(), key=lambda x: x[1], reverse=True))
+        count = 0
+        for key, value in sorted_dict.items():
+            print(key)
+            count += 1
+            if count >= k:
+                break
+        '''
+
+        
+X = MostFreq()
+X.top_k([1, 1, 1, 2, 2, 3], 2)
