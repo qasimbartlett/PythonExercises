@@ -1,0 +1,93 @@
+'''
+102 binary tree traversal
+
+prerequisites = [
+    ['C', 'A'], ['C', 'B'],
+    ['D', 'B'], ['D', 'C'],
+    ['C', 'D']
+]
+
+
+'''
+
+from collections import defaultdict
+
+class CourseSched(object):
+    def __init__(self):
+        print("Abba")
+        
+    def courses_can_be_completed(self, all_courses, courses_and_prereqs, minimum_number_of_courses_to_get_degree):
+        # print("MQ1: courses_and_prereqs=", courses_and_prereqs, " num_courses", minimum_number_of_courses_to_get_degree)
+        
+        pre_reqs = defaultdict(list)
+        all_courses_set = set(all_courses)
+        
+        for course, pre_req in courses_and_prereqs:
+            pre_reqs[course].append(pre_req)
+            all_courses_set.add(course)
+            all_courses_set.add(pre_req)
+
+        # print("MQ1:", pre_reqs)
+        # print("MQ2:", list(all_courses_set))    
+        
+        course_taken_so_far = set()
+        remaning_courses = all_courses_set
+        result = False
+        cont = True
+        
+        while cont:
+            count_of_remainig_courses_at_beginning = len(remaning_courses)
+            for course in list(remaning_courses):
+                # can I take this?
+                all_pre_reqs_for_this_course = set(pre_reqs[course])
+                if all_pre_reqs_for_this_course.issubset(course_taken_so_far):
+                    # take it
+                    course_taken_so_far.add(course)
+                    remaning_courses.discard(course)
+            # When to stop
+            if len(course_taken_so_far) >= minimum_number_of_courses_to_get_degree:
+                #print("Degree can be done:", True, " Courses=", course_taken_so_far)
+                result = True
+                cont = False
+            
+            
+            # stop if the # remaning_courses remains same ie no course can be taken
+            if len(remaning_courses) == count_of_remainig_courses_at_beginning:
+                cont = False
+        
+        #print()
+        #print("Degree can be done:", False)
+        return result          
+        
+
+all_courses = ['A', 'B', 'C', 'D', 'E']
+prerequisites = [
+    ['C', 'A'], ['C', 'B'],
+    ['D', 'B'], ['D', 'C'],
+    ['C', 'D']
+]
+minimum_number_of_courses_to_get_degree=4
+
+X = CourseSched()
+X.courses_can_be_completed(all_courses, prerequisites, minimum_number_of_courses_to_get_degree)
+
+# For more tests 
+tests = [
+    ("# 1. No prerequisites", [], 5, True),
+    ("# 2. Linear dependency",     [['B','A'], ['C','B'], ['D','C']], 5, True),
+    ("# 3. Multiple prerequisites",     [['C','A'], ['C','B'], ['D','C']], 5, True),
+    ("# 4. Circular dependency, sufficient courses",     [['C','D'], ['D','C']], 3, True),
+    ("# 5. Circular dependency, insufficient courses",     [['C','D'], ['D','C']], 4, False),
+    ("# 6. Self-dependency",     [['A','A']], 4, True),
+    ("# 7. All courses blocked",     [['B','A'], ['C','B'], ['D','C'],      ['E','D'], ['A','E']], 1, False),
+    ("# 8. Insufficient available courses",     [], 6, False),
+    ("# 9. Zero courses required",     [], 0, True),
+]
+for title, pre_reqs, min_num_of_courses_to_take, expected_result in tests:
+    actual_result = X.courses_can_be_completed(all_courses, pre_reqs, min_num_of_courses_to_take)
+    if actual_result == expected_result:
+        result = "P"
+    else:
+        result = "F"
+    print(f"{title}: {result}")
+    
